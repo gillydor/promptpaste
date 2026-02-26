@@ -1,5 +1,6 @@
 import { BrowserWindow, screen } from 'electron';
 import * as path from 'path';
+import { captureTargetWindow } from './paste-service';
 
 let searchWindow: BrowserWindow | null = null;
 let settingsWindow: BrowserWindow | null = null;
@@ -50,6 +51,9 @@ export function getSearchWindow(): BrowserWindow | null {
 export function showSearchWindow(): void {
   const win = getSearchWindow();
   if (!win) return;
+
+  // Capture the foreground window BEFORE we steal focus
+  captureTargetWindow();
 
   // Centre on the active display
   const cursorPoint = screen.getCursorScreenPoint();
