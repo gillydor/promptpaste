@@ -6,6 +6,7 @@ interface PromptEntry {
   title: string;
   body: string;
   filePath: string;
+  isFavourite: boolean;
 }
 
 const MAX_VISIBLE = 8;
@@ -51,9 +52,24 @@ function renderResults(): void {
   visible.forEach((prompt, index) => {
     const item = document.createElement('div');
     item.className = 'result-item' + (index === selectedIndex ? ' selected' : '');
-    item.innerHTML =
+
+    const star = document.createElement('button');
+    star.className = 'star-btn' + (prompt.isFavourite ? ' starred' : '');
+    star.textContent = prompt.isFavourite ? '\u2605' : '\u2606';
+    star.title = prompt.isFavourite ? 'Remove from favourites' : 'Add to favourites';
+    star.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFavourite(prompt.title);
+    });
+
+    const content = document.createElement('div');
+    content.className = 'result-content';
+    content.innerHTML =
       '<div class="result-title">' + escapeHtml(prompt.title) + '</div>' +
       '<div class="result-preview">' + escapeHtml(truncate(prompt.body, 80)) + '</div>';
+
+    item.appendChild(star);
+    item.appendChild(content);
     item.addEventListener('click', () => selectItem(index));
     resultsList.appendChild(item);
   });
@@ -62,6 +78,12 @@ function renderResults(): void {
   if (selectedEl) {
     selectedEl.scrollIntoView({ block: 'nearest' });
   }
+}
+
+async function toggleFavourite(title: string): Promise<void> {
+  const updated: PromptEntry[] = await window.promptPaste.toggleFavourite(title);
+  allPrompts = updated;
+  await applyFilter();
 }
 
 async function applyFilter(): Promise<void> {

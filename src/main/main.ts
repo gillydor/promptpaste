@@ -4,7 +4,7 @@ import { createTray } from './tray';
 import { registerGlobalShortcut, unregisterGlobalShortcut } from './global-shortcut';
 import { registerIpcHandlers, setCachedPrompts } from './ipc-handlers';
 import { loadPrompts } from './prompt-loader';
-import { getSettings } from './settings-store';
+import { getSettings, getFavourites } from './settings-store';
 import { startWatching } from './file-watcher';
 import { warmUpPowerShell } from './paste-service';
 import { getSearchWindow, getSettingsWindow } from './window-manager';
@@ -35,7 +35,7 @@ app.whenReady().then(() => {
 
   // Load prompts from the configured folder
   const settings = getSettings();
-  const prompts = loadPrompts(settings.promptsFolder);
+  const prompts = loadPrompts(settings.promptsFolder, settings.favourites);
   setCachedPrompts(prompts);
 
   // Create the search popup (hidden by default)
@@ -44,6 +44,10 @@ app.whenReady().then(() => {
   // Start file watcher if a folder is configured
   if (settings.promptsFolder) {
     startWatching(settings.promptsFolder, (updatedPrompts) => {
+      const favs = new Set(getFavourites());
+      for (const p of updatedPrompts) {
+        p.isFavourite = favs.has(p.title);
+      }
       setCachedPrompts(updatedPrompts);
       const searchWin = getSearchWindow();
       if (searchWin) {

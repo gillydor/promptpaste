@@ -6,6 +6,8 @@ export interface PromptEntry {
   body: string;
   /** Absolute path to the .md file */
   filePath: string;
+  /** Whether the user has favourited this prompt */
+  isFavourite: boolean;
 }
 
 /** Persisted application settings */
@@ -14,6 +16,8 @@ export interface AppSettings {
   promptsFolder: string;
   /** Whether the app should launch on Windows startup */
   autoStart: boolean;
+  /** Titles of favourited prompts */
+  favourites: string[];
 }
 
 /** IPC channel names used between main and renderer processes */
@@ -22,6 +26,7 @@ export const IpcChannels = {
   GET_PROMPTS: 'get-prompts',
   SEARCH_PROMPTS: 'search-prompts',
   SELECT_PROMPT: 'select-prompt',
+  TOGGLE_FAVOURITE: 'toggle-favourite',
   CLOSE_SEARCH: 'close-search',
   PROMPTS_UPDATED: 'prompts-updated',
 

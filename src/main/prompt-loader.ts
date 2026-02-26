@@ -6,13 +6,15 @@ import { PromptEntry } from '../shared/types';
 /**
  * Load all .md files from the given folder, stripping YAML frontmatter.
  * Skips files that cannot be read as UTF-8.
+ * Marks entries as favourites based on the provided list.
  */
-export function loadPrompts(folder: string): PromptEntry[] {
+export function loadPrompts(folder: string, favourites: string[] = []): PromptEntry[] {
   if (!folder || !fs.existsSync(folder)) {
     return [];
   }
 
   const entries: PromptEntry[] = [];
+  const favSet = new Set(favourites);
 
   let files: string[];
   try {
@@ -26,13 +28,14 @@ export function loadPrompts(folder: string): PromptEntry[] {
     try {
       const raw = fs.readFileSync(filePath, 'utf-8');
       const { content } = matter(raw);
+      const title = path.basename(file, '.md');
       entries.push({
-        title: path.basename(file, '.md'),
+        title,
         body: content.trim(),
         filePath,
+        isFavourite: favSet.has(title),
       });
     } catch {
-      // Skip files that cannot be read (e.g. binary or encoding issues)
       console.warn(`Skipping unreadable file: ${filePath}`);
     }
   }

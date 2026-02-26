@@ -13,8 +13,8 @@ body {
 
 #app {
   display: flex;
-  justify-content: centre;
-  align-items: centre;
+  justify-content: center;
+  align-items: center;
   width: 100vw;
   height: 100vh;
 }
@@ -82,8 +82,9 @@ body {
   padding: 10px 16px;
   cursor: pointer;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
   transition: background-color 0.1s ease;
 }
 
@@ -95,6 +96,39 @@ body {
   background: rgba(232, 163, 23, 0.15);
   border-left: 3px solid #E8A317;
   padding-left: 13px;
+}
+
+.star-btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  color: #C8C2BA;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, background-color 0.1s ease;
+}
+
+.star-btn:hover {
+  color: #E8A317;
+  background: rgba(232, 163, 23, 0.1);
+}
+
+.star-btn.starred {
+  color: #E8A317;
+}
+
+.result-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .result-title {
@@ -116,7 +150,7 @@ body {
 
 .empty-state {
   padding: 32px 16px;
-  text-align: centre;
+  text-align: center;
   color: #A09A92;
   font-size: 14px;
 }
@@ -126,7 +160,7 @@ body {
   border-top: 1px solid rgba(0, 0, 0, 0.06);
   display: flex;
   gap: 20px;
-  justify-content: centre;
+  justify-content: center;
 }
 
 .hint-bar span {
