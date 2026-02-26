@@ -1,0 +1,28 @@
+{
+  "name": "promptpaste",
+  "version": "1.0.0",
+  "description": "Desktop prompt expander — search your markdown prompts library and paste into any app",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "copy-assets": "cp -r src/renderer/search/index.html src/renderer/search/search-app.css dist/renderer/search/ && cp -r src/renderer/settings/index.html src/renderer/settings/settings-app.css dist/renderer/settings/",
+    "build": "tsc && tsc -p tsconfig.renderer.json && npm run copy-assets",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder",
+    "watch": "tsc --watch"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "typescript": "^5.3.3",
+    "ws": "^8.19.0"
+  },
+  "dependencies": {
+    "chokidar": "^3.5.3",
+    "electron-store": "^8.1.0",
+    "fuse.js": "^7.0.0",
+    "gray-matter": "^4.0.3"
+  }
+}

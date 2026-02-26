@@ -1,0 +1,125 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #FAF8F5;
+  color: #2D2A26;
+}
+
+.settings-container {
+  padding: 28px 32px;
+  max-width: 500px;
+}
+
+.settings-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #2D2A26;
+}
+
+.setting-group {
+  margin-bottom: 22px;
+}
+
+.setting-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6B6560;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.folder-row {
+  display: flex;
+  gap: 8px;
+}
+
+.folder-row input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #D4D0CC;
+  border-radius: 6px;
+  background: #FFFFFF;
+  font-size: 13px;
+  color: #2D2A26;
+  outline: none;
+}
+
+.folder-row input:focus {
+  border-color: #E8A317;
+}
+
+#browse-btn {
+  padding: 8px 18px;
+  background: #E8A317;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#browse-btn:hover {
+  background: #D49515;
+}
+
+#browse-btn:active {
+  background: #C08A12;
+}
+
+.setting-hint {
+  font-size: 12px;
+  color: #A09A92;
+  margin-top: 6px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: centre;
+  gap: 10px;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #E8A317;
+  cursor: pointer;
+}
+
+.checkbox-row label {
+  font-size: 14px;
+  cursor: pointer;
+  color: #2D2A26;
+}
+
+.shortcut-display {
+  display: inline-block;
+  padding: 6px 14px;
+  background: #FFFFFF;
+  border: 1px solid #D4D0CC;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2D2A26;
+  letter-spacing: 0.5px;
+}
+
+.footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.footer span {
+  font-size: 12px;
+  color: #A09A92;
+}

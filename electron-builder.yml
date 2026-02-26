@@ -1,0 +1,17 @@
+appId: com.promptpaste.app
+productName: PromptPaste
+directories:
+  output: release
+files:
+  - dist/**/*
+  - assets/**/*
+  - "!node_modules/**/*.ts"
+win:
+  target: nsis
+  icon: assets/icon.png
+nsis:
+  oneClick: true
+  perMachine: false
+  allowToChangeInstallationDirectory: false
+  installerIcon: assets/icon.png
+  uninstallerIcon: assets/icon.png

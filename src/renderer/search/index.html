@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptPaste Search</title>
+  <link rel="stylesheet" href="search-app.css">
+</head>
+<body>
+  <div id="app">
+    <div class="search-container">
+      <div class="search-input-wrap">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search prompts..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+      <div id="results-list" class="results-list"></div>
+      <div id="empty-state" class="empty-state" style="display: none;"></div>
+      <div class="hint-bar">
+        <span>&#8593;&#8595; Navigate</span>
+        <span>&#9166; Paste</span>
+        <span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="search-app.js"></script>
+</body>
+</html>

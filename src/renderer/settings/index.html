@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptPaste Settings</title>
+  <link rel="stylesheet" href="settings-app.css">
+</head>
+<body>
+  <div class="settings-container">
+    <h1 class="settings-title">PromptPaste Settings</h1>
+
+    <div class="setting-group">
+      <label class="setting-label">Prompts Folder</label>
+      <div class="folder-row">
+        <input
+          type="text"
+          id="folder-path"
+          readonly
+          placeholder="No folder selected"
+        />
+        <button id="browse-btn">Browse</button>
+      </div>
+      <div class="setting-hint" id="prompt-count"></div>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label">Startup</label>
+      <div class="checkbox-row">
+        <input type="checkbox" id="auto-start-checkbox" />
+        <label for="auto-start-checkbox">Launch PromptPaste on Windows startup</label>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label">Shortcut</label>
+      <div class="shortcut-display">Ctrl + Shift + Space</div>
+    </div>
+
+    <div class="footer">
+      <span id="app-version">PromptPaste v1.0.0</span>
+    </div>
+  </div>
+  <script type="module" src="settings-app.js"></script>
+</body>
+</html>
